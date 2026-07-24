@@ -1,0 +1,14 @@
+---
+description: advance-consent Paket pflegen und in Projekte einbinden
+globs: "**/*"
+alwaysApply: false
+---
+
+# advance-consent
+
+Dieses Repo ist die **einzige Quelle** für den Consent-Banner aller advance-digital Projekte.
+
+- Logik (Consent Mode v2, Kategorien, Ablauf, `consent_status`) nicht ohne Absprache ändern
+- Design über CSS-Variablen thembar halten, keine Projektspezifika hardcoden
+- Breaking Changes (Storage-Key-Default, Eventnamen) in README + INTEGRATION.md dokumentieren
+- Nach Änderungen versionieren (Tag) und abhängige Projekte zum Update hinweisen

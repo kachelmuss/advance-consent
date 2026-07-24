@@ -1,0 +1,35 @@
+{
+  "name": "@advance-digital/consent",
+  "version": "1.0.0",
+  "description": "Google Consent Mode v2 Banner für advance-digital Next.js-Projekte",
+  "license": "UNLICENSED",
+  "private": false,
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./styles.css": "./src/styles.css"
+  },
+  "files": [
+    "src",
+    "README.md",
+    "INTEGRATION.md"
+  ],
+  "peerDependencies": {
+    "next": ">=13",
+    "react": ">=18",
+    "react-dom": ">=18",
+    "lucide-react": ">=0.300.0"
+  },
+  "keywords": [
+    "consent",
+    "consent-mode-v2",
+    "gtm",
+    "cookies",
+    "advance-digital"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kachelmuss/advance-consent.git"
+  }
+}

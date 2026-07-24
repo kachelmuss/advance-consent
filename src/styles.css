@@ -1,0 +1,204 @@
+/* advance-consent – thembar über CSS-Variablen */
+
+.ad-consent-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 1rem;
+  background: color-mix(in srgb, var(--ad-consent-ink, #121314) 60%, transparent);
+  backdrop-filter: blur(4px);
+}
+
+@media (min-width: 640px) {
+  .ad-consent-overlay {
+    align-items: center;
+  }
+}
+
+.ad-consent-banner {
+  width: 100%;
+  max-width: 32rem;
+  padding: 1.5rem;
+  border-radius: 1.5rem;
+  border: 1px solid var(--ad-consent-border, rgba(255, 255, 255, 0.1));
+  background: var(--ad-consent-surface, #151617);
+  color: var(--ad-consent-fg, #ffffff);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.45);
+  font-family: inherit;
+}
+
+@media (min-width: 640px) {
+  .ad-consent-banner {
+    padding: 2rem;
+  }
+}
+
+.ad-consent-banner__header {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.ad-consent-banner__icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  flex-shrink: 0;
+  color: var(--ad-consent-brand, #61bfe3);
+}
+
+.ad-consent-banner__title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.25;
+  text-transform: none;
+  color: var(--ad-consent-fg, #ffffff);
+}
+
+.ad-consent-banner__text {
+  margin: 1rem 0 0;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--ad-consent-muted, #c5c5c4);
+}
+
+.ad-consent-banner__link {
+  font-weight: 500;
+  color: var(--ad-consent-brand, #61bfe3);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.ad-consent-banner__cats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.ad-consent-banner__cat {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--ad-consent-fg, #ffffff);
+  font-size: 0.875rem;
+  font-weight: 500;
+  font-family: inherit;
+  line-height: 1.25;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  box-shadow: none;
+}
+
+.ad-consent-banner__cat.is-disabled,
+.ad-consent-banner__cat:disabled {
+  cursor: default;
+  color: var(--ad-consent-muted, #c5c5c4);
+  opacity: 1;
+}
+
+.ad-consent-banner__check {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 1px solid color-mix(in srgb, var(--ad-consent-fg, #ffffff) 28%, transparent);
+  border-radius: 0.25rem;
+  background: transparent;
+  color: var(--ad-consent-ink, #121314);
+}
+
+.ad-consent-banner__cat.is-checked .ad-consent-banner__check {
+  border-color: var(--ad-consent-brand, #61bfe3);
+  background: var(--ad-consent-brand, #61bfe3);
+}
+
+.ad-consent-banner__check-icon {
+  width: 0.875rem;
+  height: 0.875rem;
+}
+
+.ad-consent-banner__label {
+  color: inherit;
+}
+
+.ad-consent-banner__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin-top: 1.75rem;
+}
+
+@media (min-width: 640px) {
+  .ad-consent-banner__actions {
+    flex-direction: row;
+  }
+}
+
+.ad-consent-banner__btn {
+  display: inline-flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0.75rem 1.25rem;
+  border: 0;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  font-family: inherit;
+  line-height: 1.25;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  box-shadow: none;
+  outline: none;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.ad-consent-banner__btn--primary {
+  border: 0;
+  background: var(
+    --ad-consent-primary-bg,
+    linear-gradient(90deg, var(--ad-consent-brand, #61bfe3), var(--ad-consent-brand-bright, #1cb4f6))
+  );
+  color: var(--ad-consent-primary-fg, #121314);
+}
+
+.ad-consent-banner__btn--primary:hover {
+  box-shadow: 0 0 24px color-mix(in srgb, var(--ad-consent-brand, #61bfe3) 40%, transparent);
+}
+
+.ad-consent-banner__btn--ghost {
+  border: 1px solid color-mix(in srgb, var(--ad-consent-fg, #ffffff) 15%, transparent);
+  background: transparent;
+  color: var(--ad-consent-fg, #ffffff);
+}
+
+.ad-consent-banner__btn--ghost:hover {
+  border-color: color-mix(in srgb, var(--ad-consent-brand, #61bfe3) 60%, transparent);
+  background: color-mix(in srgb, var(--ad-consent-fg, #ffffff) 5%, transparent);
+}
+
+.ad-consent-renew {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1.5rem;
+  border: 1px solid currentColor;
+  border-radius: 0.75rem;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+}
