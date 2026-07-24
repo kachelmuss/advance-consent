@@ -62,13 +62,14 @@ export function ConsentBanner({
   className = "",
 }) {
   const [visible, setVisible] = useState(false);
+  const [forcedOpen, setForcedOpen] = useState(false);
   const [statistics, setStatistics] = useState(false);
   const [marketing, setMarketing] = useState(false);
   const locationPathname = useLocationPathname();
   const pathname = pathnameProp || locationPathname;
 
   const suppressed = suppressedKeywords.some((k) => pathname.includes(k));
-  const show = visible && !suppressed;
+  const show = visible && (!suppressed || forcedOpen);
 
   useEffect(() => {
     const id = window.setTimeout(() => {
@@ -89,7 +90,10 @@ export function ConsentBanner({
   }, [storageKey]);
 
   useEffect(() => {
-    const open = () => setVisible(true);
+    const open = () => {
+      setForcedOpen(true);
+      setVisible(true);
+    };
     window.addEventListener(OPEN_CONSENT_EVENT, open);
     return () => window.removeEventListener(OPEN_CONSENT_EVENT, open);
   }, []);
@@ -110,6 +114,7 @@ export function ConsentBanner({
       // localStorage nicht verfügbar
     }
     applyConsent(choice);
+    setForcedOpen(false);
     setVisible(false);
   }
 
