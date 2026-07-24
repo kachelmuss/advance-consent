@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { ShieldCheck, Check } from "lucide-react";
 import { pushDataLayer } from "./gtm.js";
 import {
@@ -31,6 +30,20 @@ function applyConsent(choice) {
   window.dispatchEvent(new CustomEvent(CONSENT_UPDATED_EVENT, { detail: choice }));
 }
 
+/** Pathname ohne next/navigation, damit App Router und Pages Router funktionieren. */
+function useLocationPathname() {
+  const [pathname, setPathname] = useState("");
+
+  useEffect(() => {
+    const sync = () => setPathname(window.location.pathname || "");
+    sync();
+    window.addEventListener("popstate", sync);
+    return () => window.removeEventListener("popstate", sync);
+  }, []);
+
+  return pathname;
+}
+
 /**
  * Consent-Banner mit Google Consent Mode v2.
  *
@@ -38,18 +51,21 @@ function applyConsent(choice) {
  * - storageKey: localStorage-Key (default: ad_consent)
  * - privacyHref: Link zur Datenschutzerklärung
  * - suppressedKeywords: Pfad-Keywords, auf denen der Banner ausgeblendet wird
+ * - pathname: optional, z. B. aus next/router (Pages Router) oder next/navigation
  * - className: optional zusätzliche Klasse am Dialog-Card
  */
 export function ConsentBanner({
   storageKey = DEFAULT_STORAGE_KEY,
   privacyHref = "/datenschutz",
   suppressedKeywords = DEFAULT_SUPPRESSED,
+  pathname: pathnameProp,
   className = "",
 }) {
   const [visible, setVisible] = useState(false);
   const [statistics, setStatistics] = useState(false);
   const [marketing, setMarketing] = useState(false);
-  const pathname = usePathname() || "";
+  const locationPathname = useLocationPathname();
+  const pathname = pathnameProp || locationPathname;
 
   const suppressed = suppressedKeywords.some((k) => pathname.includes(k));
   const show = visible && !suppressed;
