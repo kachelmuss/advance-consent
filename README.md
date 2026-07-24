@@ -56,6 +56,7 @@ export default function RootLayout({ children }) {
   --ad-consent-fg: #ffffff;
   --ad-consent-muted: #c5c5c4;
   --ad-consent-border: rgba(255, 255, 255, 0.1);
+  --ad-consent-z-index: 2147483000;
 }
 ```
 

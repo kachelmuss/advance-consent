@@ -3,7 +3,7 @@
 .ad-consent-overlay {
   position: fixed;
   inset: 0;
-  z-index: 70;
+  z-index: var(--ad-consent-z-index, 2147483000);
   display: flex;
   align-items: flex-end;
   justify-content: center;
