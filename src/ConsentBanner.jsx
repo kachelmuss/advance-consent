@@ -50,6 +50,7 @@ function useLocationPathname() {
  * Props:
  * - storageKey: localStorage-Key (default: ad_consent)
  * - privacyHref: Link zur Datenschutzerklärung
+ * - imprintHref: optional, Link zum Impressum (muss trotz Overlay jederzeit erreichbar sein)
  * - suppressedKeywords: Pfad-Keywords, auf denen der Banner ausgeblendet wird
  * - pathname: optional, z. B. aus next/router (Pages Router) oder next/navigation
  * - className: optional zusätzliche Klasse am Dialog-Card
@@ -57,6 +58,7 @@ function useLocationPathname() {
 export function ConsentBanner({
   storageKey = DEFAULT_STORAGE_KEY,
   privacyHref = "/datenschutz",
+  imprintHref,
   suppressedKeywords = DEFAULT_SUPPRESSED,
   pathname: pathnameProp,
   className = "",
@@ -142,6 +144,14 @@ export function ConsentBanner({
           <Link href={privacyHref} className="ad-consent-banner__link">
             Datenschutzerklärung
           </Link>
+          {imprintHref && (
+            <>
+              {" "}und im{" "}
+              <Link href={imprintHref} className="ad-consent-banner__link">
+                Impressum
+              </Link>
+            </>
+          )}
           .
         </p>
 
