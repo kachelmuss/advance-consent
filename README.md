@@ -66,7 +66,7 @@ Für helle Designs (wie Physio Ceylan) die Variablen auf helles Surface / dunkle
 
 | Export | Beschreibung |
 |---|---|
-| `ConsentBanner` | Modal-Banner |
+| `ConsentBanner` | Modal-Banner. Prop `anrede="du"` für Seiten in Du-Form, Standard ist `"sie"` |
 | `getConsentDefaultScript(key)` | Inline-Script vor GTM |
 | `getMarketingConsent(key)` | `true`, wenn Marketing erlaubt |
 | `getStatisticsConsent(key)` | `true`, wenn Statistik erlaubt |

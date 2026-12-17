@@ -54,6 +54,7 @@ function useLocationPathname() {
  * - suppressedKeywords: Pfad-Keywords, auf denen der Banner ausgeblendet wird
  * - pathname: optional, z. B. aus next/router (Pages Router) oder next/navigation
  * - className: optional zusätzliche Klasse am Dialog-Card
+ * - anrede: "sie" (Standard) oder "du"
  */
 export function ConsentBanner({
   storageKey = DEFAULT_STORAGE_KEY,
@@ -62,6 +63,7 @@ export function ConsentBanner({
   suppressedKeywords = DEFAULT_SUPPRESSED,
   pathname: pathnameProp,
   className = "",
+  anrede = "sie",
 }) {
   const [visible, setVisible] = useState(false);
   const [forcedOpen, setForcedOpen] = useState(false);
@@ -139,8 +141,11 @@ export function ConsentBanner({
 
         <p className="ad-consent-banner__text">
           Einige Cookies sind für den Betrieb dieser Website notwendig. Zusätzlich möchten wir
-          mit Statistik- und Marketing-Cookies verstehen, wie unsere Seite genutzt wird, und
-          Ihnen passende Inhalte zeigen. Sie entscheiden, was Sie zulassen. Mehr dazu in unserer{" "}
+          mit Statistik- und Marketing-Cookies verstehen, wie unsere Seite genutzt wird, und{" "}
+          {anrede === "du"
+            ? "dir passende Inhalte zeigen. Du entscheidest, was du zulässt."
+            : "Ihnen passende Inhalte zeigen. Sie entscheiden, was Sie zulassen."}{" "}
+          Mehr dazu in unserer{" "}
           <Link href={privacyHref} className="ad-consent-banner__link">
             Datenschutzerklärung
           </Link>
